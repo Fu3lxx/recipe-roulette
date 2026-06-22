@@ -1,0 +1,72 @@
+.wheel-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.wheel-canvas {
+  border-radius: 50%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  transition: transform 0.1s;
+}
+
+.wheel-container:hover .wheel-canvas {
+  transform: scale(1.02);
+}
+
+.wheel-container:active .wheel-canvas {
+  transform: scale(0.98);
+}
+
+.spinning-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 1rem;
+  pointer-events: none;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.wheel-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 350px;
+  height: 350px;
+}
+
+.wheel-placeholder {
+  text-align: center;
+  color: #718096;
+}
+
+.wheel-icon {
+  font-size: 64px;
+  display: block;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.wheel-placeholder p {
+  margin: 4px 0;
+  font-size: 1.1rem;
+}
+
+.wheel-hint {
+  font-size: 0.9rem !important;
+  color: #a0aec0;
+}
